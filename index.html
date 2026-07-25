@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTC Structural Analysis Dashboard</title>
+
+ <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>BTC Structure Analysis | MASKED_N — 2026.07.25</title>
+  <meta name="description" content="BTCオンチェーン・マクロ・デリバティブ統合分析レポート 2026.07.25">
+
+  <!-- ==================== Open Graph / X Card ==================== -->
+  <!-- Open Graph -->
+  <meta property="og:title" content="BTC構造分析 | MASKED_N 2026.07.25">
+  <meta property="og:description" content="オンチェーン・マクロ・デリバティブ統合分析レポート">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://maskedn-hub.github.io/MASKED_N20260725/">
+  <meta property="og:image" content="https://maskedn-hub.github.io/MASKED_N20260725/myavat.png">
+  <meta property="og:image:alt" content="MASKED_N Avatar">
+
+  <!-- Twitter / X Card → 小さいアバター用 -->
+  <meta name="twitter:card" content="summary">          <!-- ← ここを summary に変更 -->
+  <meta name="twitter:title" content="BTC構造分析 | MASKED_N 2026.07.25">
+  <meta name="twitter:description" content="オンチェーン・マクロ・デリバティブ統合分析レポート">
+  <meta name="twitter:image" content="https://maskedn-hub.github.io/MASKED_N20260725/myavat.png">
+  <meta name="twitter:image:alt" content="MASKED_N Avatar">
+
+
+
+<meta property="og:title" content="BTC Structural Analysis">
+<meta property="og:description" content="Bitcoin structural market analysis: ETF flows, macro regime, bottom detection, risk analysis and portfolio decision by MASKED_N.">
+<meta property="og:type" content="website">
+<!-- HOSTING NOTE: og:image / twitter:image require an absolute URL for social-crawler access.
+     myavat.png is intentionally kept as a relative path per AVATAR RULES.
+     After hosting this HTML file, replace {{HOSTED_IMAGE_URL}} below with the absolute URL of the hosted myavat.png. -->
+<meta property="og:image" content="{{HOSTED_IMAGE_URL}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BTC Structural Analysis">
+<meta name="twitter:description" content="Bitcoin structural market analysis: ETF flows, macro regime, bottom detection, risk analysis and portfolio decision by MASKED_N.">
+<meta name="twitter:image" content="{{HOSTED_IMAGE_URL}}">
+
+<style>
+:root{
+  --bg:#FFF8EF;
+  --bg-card:#FFFFFF;
+  --bg-card-alt:#FFF3E2;
+  --cream:#FFF3E2;
+  --border:#F0DEC4;
+  --text:#3A2E22;
+  --text-sub:#8A7560;
+  --accent:#E8823C;
+  --accent-dark:#C7621F;
+  --accent-light:#FDEBD8;
+  --gold:#D4A24A;
+  --green:#3E9C5B;
+  --green-light:#E4F5E9;
+  --yellow:#D9A62A;
+  --yellow-light:#FBF1D6;
+  --terracotta:#C1622D;
+  --terracotta-light:#FBE6D8;
+  --gray:#8B8378;
+  --gray-light:#EFECE6;
+  --alert-red:#DC2626;
+  --alert-red-light:#FDE7E7;
+  --danger-red:#991B1B;
+  --shadow: 0 2px 10px rgba(180,120,60,0.08);
+  --shadow-hover: 0 6px 20px rgba(180,120,60,0.15);
+  --radius: 14px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  font-family: 'Hiragino Sans','Noto Sans JP','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
+  background: linear-gradient(180deg, #FFF8EF 0%, #FFF3E6 100%);
+  color: var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+/* ===== STICKY HEADER ===== */
+header.sticky{
+  position: sticky;
+  top:0;
+  z-index: 100;
+  background: rgba(255,248,239,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+.header-inner{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid var(--accent);
+  object-fit:cover;
+}
+.brand-name{font-weight:800; font-size:15px; color:var(--accent-dark);}
+.brand-sub{font-size:10px; color:var(--text-sub);}
+.lang-toggle{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background: var(--cream);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:4px 6px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:700;
+}
+.lang-toggle button{
+  border:none;
+  background:transparent;
+  padding:5px 10px;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:12px;
+  color:var(--text-sub);
+}
+.lang-toggle button.active{
+  background: var(--accent);
+  color:#fff;
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding: 34px 16px 20px;
+}
+.hero-title{
+  font-size: clamp(22px,5vw,34px);
+  font-weight:900;
+  color: var(--accent-dark);
+  letter-spacing:-0.5px;
+}
+.hero-sub{
+  color:var(--text-sub);
+  font-size:13px;
+  margin-top:6px;
+}
+.hero-price{
+  font-size: clamp(36px,9vw,58px);
+  font-weight:900;
+  color:var(--text);
+  margin-top:14px;
+}
+.hero-price-chg{
+  font-size:14px;
+  font-weight:700;
+  margin-top:4px;
+  color: var(--terracotta);
+}
+.hero-metrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:22px;
+}
+.hero-metric{
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding:12px 8px;
+  text-align:center;
+  box-shadow: var(--shadow);
+}
+.hero-metric .label{font-size:10px; color:var(--text-sub); font-weight:700; text-transform:uppercase;}
+.hero-metric .val{font-size:16px; font-weight:800; margin-top:4px;}
+
+/* ===== SECTION ===== */
+section{
+  margin-top: 34px;
+}
+.section-title{
+  font-size:18px;
+  font-weight:800;
+  color:var(--accent-dark);
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.section-title .num{
+  background:var(--accent);
+  color:#fff;
+  width:26px;height:26px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:800;
+}
+
+/* ===== CARD ===== */
+.card{
+  background: var(--bg-card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  padding:18px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.card:hover{
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.grid{
+  display:grid;
+  gap:14px;
+}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+
+.card-title{
+  font-size:13px;
+  font-weight:800;
+  color:var(--text-sub);
+  text-transform:uppercase;
+  letter-spacing:.3px;
+  margin-bottom:8px;
+}
+.card-value{
+  font-size:20px;
+  font-weight:800;
+  color:var(--text);
+}
+.card-comment{
+  font-size:12.5px;
+  color:var(--text-sub);
+  margin-top:8px;
+  line-height:1.6;
+}
+
+/* badges */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11.5px;
+  font-weight:800;
+}
+.badge-bullish{background:var(--green-light); color:var(--green);}
+.badge-neutral{background:var(--yellow-light); color:#8A6A0E;}
+.badge-bearish{background:var(--terracotta-light); color:var(--terracotta);}
+.badge-capitulation{background:var(--gray-light); color:var(--gray);}
+.badge-alert{background:var(--alert-red-light); color:var(--alert-red); border:1px solid var(--alert-red);}
+.badge-danger{background:#F9E1E1; color:var(--danger-red); border:1px solid var(--danger-red);}
+.badge-info{background:var(--accent-light); color:var(--accent-dark);}
+
+/* Structural Veto Banner */
+.veto-banner{
+  background: linear-gradient(135deg,#F9E1E1,#FBEAEA);
+  border:2px solid var(--danger-red);
+  border-radius: var(--radius);
+  padding:16px 18px;
+  margin-bottom:16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.veto-banner .veto-title{
+  color:var(--danger-red);
+  font-weight:900;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.veto-conditions{
+  display:grid;
+  gap:6px;
+  margin-top:4px;
+}
+.veto-cond{
+  font-size:12.5px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.veto-cond .mark-yes{color:var(--danger-red); font-weight:900;}
+.veto-cond .mark-no{color:var(--green); font-weight:900;}
+
+/* toggle read more */
+.toggle-more{
+  color:var(--accent-dark);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:8px;
+  display:inline-block;
+  border-bottom:1px dashed var(--accent);
+}
+.full-text{
+  display:none;
+  margin-top:10px;
+  font-size:12.5px;
+  color:var(--text-sub);
+  background: var(--cream);
+  padding:10px 12px;
+  border-radius:10px;
+  line-height:1.7;
+}
+.full-text.show{display:block;}
+
+/* Signal strength bar */
+.strength-bar{
+  height:6px;
+  border-radius:4px;
+  background: var(--gray-light);
+  overflow:hidden;
+  margin-top:8px;
+}
+.strength-fill{height:100%; border-radius:4px;}
+
+/* ===== MARKET REGIME rows ===== */
+.regime-row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.regime-row:last-child{border-bottom:none;}
+.regime-row-label{font-size:11.5px; font-weight:800; color:var(--text-sub); text-transform:uppercase;}
+
+/* macro regime grid */
+.macro-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+  max-width:320px;
+}
+.macro-cell{
+  border-radius:10px;
+  padding:14px 8px;
+  text-align:center;
+  font-size:11.5px;
+  font-weight:800;
+  color:#fff;
+  opacity:0.35;
+  transition: all .2s ease;
+}
+.macro-cell.active{
+  opacity:1;
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+}
+.macro-cell.muted{
+  opacity:0.55;
+  filter: grayscale(40%);
+}
+.macro-a{background:#D9534F;}
+.macro-b{background:#E8823C;}
+.macro-c{background:#D9A62A;}
+.macro-d{background:#3E9C5B;}
+.macro-grayout{background:var(--gray); opacity:0.3;}
+.macro-note{
+  font-size:11.5px;
+  color:var(--text-sub);
+  margin-top:8px;
+}
+
+/* ETF flow chart */
+.tabs{
+  display:flex;
+  gap:6px;
+  margin-bottom:14px;
+}
+.tab-btn{
+  padding:6px 14px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:var(--cream);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  color:var(--text-sub);
+}
+.tab-btn.active{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.bar-chart{
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  height:180px;
+  padding:10px 4px 0;
+  border-bottom:2px solid var(--border);
+}
+.bar-col{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  height:100%;
+}
+.bar{
+  width:100%;
+  max-width:44px;
+  border-radius:6px 6px 0 0;
+  min-height:4px;
+  transition: height .3s ease;
+}
+.bar-label{
+  font-size:10.5px;
+  font-weight:800;
+  margin-top:6px;
+  color:var(--text-sub);
+  text-align:center;
+}
+.fund-legend{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.fund-legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  background:var(--cream);
+  padding:8px 10px;
+  border-radius:10px;
+}
+.dot{width:10px;height:10px;border-radius:50%; flex-shrink:0;}
+.net-bar-wrap{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px dashed var(--border);
+}
+.net-bar-label{font-size:12px; font-weight:800; color:var(--text-sub); margin-bottom:6px;}
+.net-bar-outer{
+  background:var(--gray-light);
+  border-radius:8px;
+  height:32px;
+  position:relative;
+  overflow:hidden;
+}
+.net-bar-inner{
+  height:100%;
+  display:flex;
+  align-items:center;
+  padding-left:10px;
+  color:#fff;
+  font-weight:800;
+  font-size:12.5px;
+  border-radius:8px;
+}
+
+/* Bottom detection lists */
+.bd-cols{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media(max-width:600px){.bd-cols{grid-template-columns:1fr;}}
+.bd-col-title{
+  font-weight:800;
+  font-size:13px;
+  margin-bottom:10px;
+  color:var(--accent-dark);
+}
+.bd-item{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12.5px;
+}
+.bd-item:last-child{border-bottom:none;}
+.bd-check{font-weight:900; font-size:14px; flex-shrink:0;}
+.bd-check.yes{color:var(--green);}
+.bd-check.no{color:var(--gray);}
+.bd-warn-bg{
+  background: var(--alert-red-light);
+  border:1px solid var(--alert-red);
+  border-radius: var(--radius);
+  padding:16px;
+}
+
+/* velocity icon */
+.velocity-icon{font-size:22px; font-weight:900; margin-right:6px;}
+
+/* CME basis compare */
+.cme-compare{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:14px;
+  font-weight:800;
+  margin-top:10px;
+  background:var(--cream);
+  padding:12px;
+  border-radius:10px;
+}
+.cme-val{color:var(--terracotta);}
+.ff-val{color:var(--text);}
+
+/* Buy zone chart */
+.buyzone-wrap{
+  margin-top:18px;
+  position:relative;
+}
+.buyzone-chart{
+  position:relative;
+  height:280px;
+  border-left:2px solid var(--border);
+  border-bottom:2px solid var(--border);
+  margin-left:50px;
+  background: var(--cream);
+  border-radius: 0 10px 10px 0;
+}
+.bz-axis-label{
+  position:absolute;
+  left:-52px;
+  font-size:10px;
+  color:var(--text-sub);
+  font-weight:700;
+  transform:translateY(-50%);
+}
+.bz-zone{
+  position:absolute;
+  left:0;right:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10px;
+  font-size:11px;
+  font-weight:700;
+  color:#fff;
+}
+.bz-price-line{
+  position:absolute;
+  left:0;right:0;
+  height:2px;
+  background:#fff;
+  border-top:2px dashed #fff;
+  box-shadow:0 0 4px rgba(0,0,0,0.3);
+}
+.bz-price-tag{
+  position:absolute;
+  right:6px;
+  top:-18px;
+  background:#fff;
+  color:var(--text);
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+.bz-caution-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(120,120,120,0.5);
+  border-radius:0 10px 10px 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.bz-caution-badge{
+  background:#fff;
+  color:var(--danger-red);
+  font-weight:900;
+  font-size:13px;
+  padding:8px 16px;
+  border-radius:20px;
+  border:2px solid var(--danger-red);
+}
+.pie-wrap{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.pie{
+  width:140px;height:140px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.pie-legend{display:flex; flex-direction:column; gap:8px;}
+.pie-legend-item{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700;}
+
+/* scenario cards */
+.scenario-card{
+  border-radius: var(--radius);
+  padding:16px;
+  border:1px solid var(--border);
+}
+.scenario-card.bullish{background:var(--green-light); border-color:var(--green);}
+.scenario-card.base{background:var(--yellow-light); border-color:var(--yellow);}
+.scenario-card.bearish{background:var(--terracotta-light); border-color:var(--terracotta);}
+.scenario-card.capitulation{background:var(--gray-light); border-color:var(--gray);}
+.scenario-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+.scenario-name{font-weight:900; font-size:15px;}
+.scenario-prob{font-size:18px; font-weight:900;}
+.scenario-field{font-size:11.5px; margin-top:6px;}
+.scenario-field b{display:block; font-size:10px; text-transform:uppercase; color:var(--text-sub); font-weight:800; margin-bottom:2px;}
+
+/* table (max 4 col) */
+table.data-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12.5px;
+}
+table.data-table th, table.data-table td{
+  text-align:left;
+  padding:8px 6px;
+  border-bottom:1px solid var(--border);
+}
+table.data-table th{
+  color:var(--text-sub);
+  font-weight:800;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+/* key metric cards */
+.metric-card{
+  text-align:center;
+}
+.metric-card .metric-label{font-size:11px; color:var(--text-sub); font-weight:800; text-transform:uppercase;}
+.metric-card .metric-val{font-size:22px; font-weight:900; margin-top:6px;}
+
+/* research sources footer */
+.sources-footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:10px;
+}
+.source-chip{
+  background: var(--accent-light);
+  color:var(--accent-dark);
+  padding:8px 16px;
+  border-radius:20px;
+  font-weight:700;
+  font-size:12.5px;
+}
+
+/* footer */
+footer{
+  text-align:center;
+  margin-top:50px;
+  padding:24px;
+  color:var(--text-sub);
+  font-size:11.5px;
+  border-top:1px solid var(--border);
+}
+
+/* cycle position center */
+.cycle-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+}
+.cycle-badge-big{
+  font-size:20px;
+  padding:10px 24px;
+}
+
+/* structure highlight */
+.structure-big .card-value{font-size:32px;}
+.sma-list{margin-top:14px; display:grid; gap:8px;}
+.sma-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12.5px;
+  padding:8px 10px;
+  background:var(--cream);
+  border-radius:8px;
+}
+.sma-tag{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:10px;}
+.sma-above{background:var(--green-light); color:var(--green);}
+.sma-below{background:var(--terracotta-light); color:var(--terracotta);}
+
+@media(max-width:640px){
+  .grid-2, .grid-3, .grid-4{grid-template-columns:1fr;}
+  .header-inner{gap:8px;}
+  .brand-name{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<header class="sticky">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="myavat.png" class="avatar" alt="MASKED_N">
+      <div>
+        <div class="brand-name" data-en="BTC Structural Analysis" data-ja="BTC構造分析">BTC Structural Analysis</div>
+        <div class="brand-sub" data-en="by MASKED_N" data-ja="by MASKED_N">by MASKED_N</div>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      🌐
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-ja" onclick="setLang('ja')">JA</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. HERO HEADER -->
+  <div class="hero">
+    <div class="hero-title" data-en="BTC/USD Structural Analysis" data-ja="BTC/USD 構造分析">BTC/USD Structural Analysis</div>
+    <div class="hero-sub" data-en="Source: TradingView" data-ja="ソース：TradingView">Source: TradingView</div>
+    <div class="hero-price">$64.1K</div>
+    <div class="hero-price-chg">+$13 (+0.02%) <span data-en="vs T-1" data-ja="対T-1">vs T-1</span></div>
+
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <div class="label" data-en="ATH Drawdown" data-ja="ATH下落率">ATH Drawdown</div>
+        <div class="val" style="color:var(--terracotta);">-49.17%</div>
+      </div>
+      <div class="hero-metric">
+        <div class="label" data-en="Cycle Position" data-ja="サイクル位置">Cycle Position</div>
+        <div class="val" style="color:var(--terracotta);" data-en="Bear Transition" data-ja="弱気転換期">Bear Transition</div>
+      </div>
+      <div class="hero-metric">
+        <div class="label" data-en="Portfolio Decision" data-ja="ポートフォリオ判断">Portfolio Decision</div>
+        <div class="val" style="color:var(--terracotta);" data-en="Risk Reduction" data-ja="リスク削減">Risk Reduction</div>
+      </div>
+      <div class="hero-metric">
+        <div class="label" data-en="Structural Veto" data-ja="構造的拒絶">Structural Veto</div>
+        <div class="val" style="color:var(--danger-red);" data-en="ACTIVE (2/3)" data-ja="発動中 (2/3)">ACTIVE (2/3)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MARKET_STRUCTURE -->
+  <section id="sec-2">
+    <div class="section-title"><span class="num">2</span><span data-en="Market Structure" data-ja="市場構造">Market Structure</span></div>
+    <div class="card structure-big">
+      <div class="card-title" data-en="Current Price (T)" data-ja="現在価格 (T)">Current Price (T)</div>
+      <div class="card-value">$64.1K</div>
+      <div class="card-comment" data-en="Source: TradingView" data-ja="ソース：TradingView">Source: TradingView</div>
+
+      <div class="sma-list">
+        <div class="sma-row">
+          <span data-en="T-1: $64.09K" data-ja="T-1：$64.09K">T-1: $64.09K</span>
+          <span>+$13 (+0.02%)</span>
+        </div>
+        <div class="sma-row">
+          <span data-en="T-7: $64.79K" data-ja="T-7：$64.79K">T-7: $64.79K</span>
+          <span>-$692 (-1.07%)</span>
+        </div>
+        <div class="sma-row">
+          <span data-en="T-30: $59.7K" data-ja="T-30：$59.7K">T-30: $59.7K</span>
+          <span>+$4.40K (+7.38%)</span>
+        </div>
+        <div class="sma-row">
+          <span data-en="2025 ATH (10/6): $126.1K" data-ja="2025年ATH（10/6）：$126.1K">2025 ATH (10/6): $126.1K</span>
+          <span style="color:var(--terracotta); font-weight:800;">-49.17%</span>
+        </div>
+        <div class="sma-row">
+          <span>200D SMA: $72.26K</span>
+          <span class="sma-tag sma-below" data-en="Below -11.30%" data-ja="下 -11.30%">Below -11.30%</span>
+        </div>
+        <div class="sma-row">
+          <span>50D SMA: $63.17K</span>
+          <span class="sma-tag sma-above" data-en="Above +1.48%" data-ja="上 +1.48%">Above +1.48%</span>
+        </div>
+        <div class="sma-row">
+          <span>200W SMA: $63.32K</span>
+          <span class="sma-tag sma-above" data-en="Above/Unbroken +1.23%" data-ja="上／未割れ +1.23%">Above/Unbroken +1.23%</span>
+        </div>
+        <div class="sma-row">
+          <span>Weekly 20EMA: $69.91K</span>
+          <span class="sma-tag sma-below" data-en="Below -8.30%" data-ja="下 -8.30%">Below -8.30%</span>
+        </div>
+      </div>
+      <div class="card-comment" data-en="Structure Note: Price sits above 50D SMA and 200W SMA, below 200D SMA and Weekly 20EMA. Short-term support maintained; medium-term remains within a downtrend structure." data-ja="構造ノート：価格は50D SMA・200W SMAの上、200D SMA・Weekly20EMAの下に位置。短期支持は維持、中期は下降トレンド構造内。">Structure Note: Price sits above 50D SMA and 200W SMA, below 200D SMA and Weekly 20EMA. Short-term support maintained; medium-term remains within a downtrend structure.</div>
+    </div>
+  </section>
+
+  <!-- 3. MARKET_REGIME -->
+  <section id="sec-3">
+    <div class="section-title"><span class="num">3</span><span data-en="Market Regime" data-ja="市場レジーム">Market Regime</span></div>
+    <div class="card">
+      <div class="card-title" data-en="Regime" data-ja="レジーム">Regime</div>
+      <div class="card-value" style="font-size:17px;" data-en="Hybrid (ETF-Driven Retreat + Macro-Driven Inflation Resurgence)" data-ja="ハイブリッド（ETF主導の後退＋マクロ主導のインフレ再燃）">Hybrid (ETF-Driven Retreat + Macro-Driven Inflation Resurgence)</div>
+
+      <div class="regime-row">
+        <div class="regime-row-label" data-en="ETF Regime" data-ja="ETFレジーム">ETF Regime</div>
+        <span class="badge badge-bearish" data-en="Broad Institutional Retreat" data-ja="広範な機関投資家撤退">Broad Institutional Retreat</span>
+        <div class="card-comment" data-en="NET outflow continues AND IBIT itself also negative (Farside T-1/T-2 actuals). Dominant mover: IBIT (88.38% of T-1 NET, 89.96% of T-2 NET). IBIT Flow vs Coinbase Premium: both negative, consistent (no divergence)." data-ja="NET流出継続 AND IBIT単体もマイナス（Farside T-1/T-2実測値）。ETF Dominant Mover：IBIT（T-1 NET比88.38%、T-2 NET比89.96%）。IBIT Flow vs Coinbase Premium：両者ネガティブで整合（Divergenceなし）。">NET outflow continues AND IBIT itself also negative (Farside T-1/T-2 actuals). Dominant mover: IBIT (88.38% of T-1 NET, 89.96% of T-2 NET). IBIT Flow vs Coinbase Premium: both negative, consistent (no divergence).</div>
+      </div>
+
+      <div class="regime-row">
+        <div class="regime-row-label" data-en="Macro Regime" data-ja="マクロレジーム">Macro Regime</div>
+        <span class="badge" style="background:#D9534F; color:#fff;" data-en="Quadrant A: Inflation Resurgence" data-ja="象限A：インフレ再燃">Quadrant A: Inflation Resurgence</span>
+        <div class="card-comment" data-en="DXY rising × US10Y rising = Inflation Resurgence (TradingView). Priority Rule applied: since ETF-driven, ETF Flow / Coinbase Premium / Spot CVD adopted as top-priority indicators." data-ja="DXY上昇×US10Y上昇＝INFLATION RESURGENCE（TradingView）。Priority Rule適用：ETF主導のためETF Flow/Coinbase Premium/Spot CVDを最優先指標に採用。">DXY rising × US10Y rising = Inflation Resurgence (TradingView). Priority Rule applied: since ETF-driven, ETF Flow / Coinbase Premium / Spot CVD adopted as top-priority indicators.</div>
+
+        <div class="macro-grid">
+          <div class="macro-cell macro-a active">A<br><span style="font-size:9.5px;" data-en="Inflation Resurgence" data-ja="インフレ再燃">Inflation Resurgence</span></div>
+          <div class="macro-cell macro-c muted">C<br><span style="font-size:9.5px;" data-en="Stagflation" data-ja="スタグフレーション">Stagflation</span></div>
+          <div class="macro-cell macro-b muted">B<br><span style="font-size:9.5px;" data-en="Recession Concern" data-ja="景気後退懸念">Recession Concern</span></div>
+          <div class="macro-cell macro-d muted">D<br><span style="font-size:9.5px;" data-en="Risk-On" data-ja="リスクオン">Risk-On</span></div>
+        </div>
+      </div>
+
+      <div class="regime-row">
+        <div class="regime-row-label" data-en="Timeframe Conflict (ref. Risk Analysis)" data-ja="時間軸矛盾（RISK_ANALYSIS参照）">Timeframe Conflict (ref. Risk Analysis)</div>
+        <span class="badge" style="background:var(--green-light); color:var(--green);">✅ <span data-en="No Conflict" data-ja="矛盾なし">No Conflict</span></span>
+        <div class="card-comment" data-en="Short-term and long-term indicators are broadly consistent, both cautious. Short-term shows temporary price stabilization, not contradicting the long-term Bear Transition call. Note: internal short-term reversal between ETF 7D NET (+$245.3M) and T-1/T-2 actuals (-$240.1M/-$225.1M) warrants continued monitoring." data-ja="短期・長期指標は共に慎重方向で概ね整合。短期は価格の一時的安定化を示すが長期Bear Transition判定と矛盾なし。ただしETF7D NET（+$245.3M）とT-1/T-2実測（-$240.1M/-$225.1M）の間に短期内部の方向転換ありで注視継続。">Short-term and long-term indicators are broadly consistent, both cautious. Short-term shows temporary price stabilization, not contradicting the long-term Bear Transition call. Note: internal short-term reversal between ETF 7D NET (+$245.3M) and T-1/T-2 actuals (-$240.1M/-$225.1M) warrants continued monitoring.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ETF_FLOW_BREAKDOWN -->
+  <section id="sec-4">
+    <div class="section-title"><span class="num">4</span><span data-en="ETF Flow Breakdown" data-ja="ETF資金フロー内訳">ETF Flow Breakdown</span></div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('1d')" id="tab-1d-btn">1D</button>
+        <button class="tab-btn" onclick="showTab('7d')" id="tab-7d-btn">7D</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-1d">
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar" style="height:0%; background:#3E9C5B;"></div><div class="bar-label">IBIT</div></div>
+          <div class="bar-col"><div class="bar" style="height:0%; background:#4A7FD9;"></div><div class="bar-label">FBTC</div></div>
+          <div class="bar-col"><div class="bar" style="height:0%; background:#E8823C;"></div><div class="bar-label">GBTC</div></div>
+          <div class="bar-col"><div class="bar" style="height:0%; background:#9B6BD9;"></div><div class="bar-label">ARKB</div></div>
+          <div class="bar-col"><div class="bar" style="height:0%; background:#8B8378;"></div><div class="bar-label">Others</div></div>
+        </div>
+        <div class="fund-legend">
+          <div class="fund-legend-item"><span class="dot" style="background:#3E9C5B;"></span> <span data-en="IBIT — 88.38% of T-1 NET" data-ja="IBIT — T-1 NET比88.38%">IBIT — 88.38% of T-1 NET</span></div>
+        </div>
+        <div class="net-bar-wrap">
+          <div class="net-bar-label" data-en="NET (T-1)" data-ja="NET（T-1）">NET (T-1)</div>
+          <div class="net-bar-outer">
+            <div class="net-bar-inner" style="width:100%; background:var(--terracotta);">-$240.1M</div>
+          </div>
+        </div>
+        <div class="card-comment" style="margin-top:14px;" data-en="T-2 NET: -$225.1M, IBIT share 89.96% of T-2 NET. Source: Farside." data-ja="T-2 NET：-$225.1M、IBIT比率はT-2 NET比89.96%。ソース：Farside。">T-2 NET: -$225.1M, IBIT share 89.96% of T-2 NET. Source: Farside.</div>
+      </div>
+
+      <div class="tab-panel" id="tab-7d">
+        <div class="net-bar-wrap" style="margin-top:0;">
+          <div class="net-bar-label" data-en="NET (7D)" data-ja="NET（7D）">NET (7D)</div>
+          <div class="net-bar-outer">
+            <div class="net-bar-inner" style="width:100%; background:var(--green);">+$245.3M</div>
+          </div>
+        </div>
+        <div class="card-comment" style="margin-top:14px;" data-en="7D NET (+$245.3M) diverges internally from T-1/T-2 daily actuals (-$240.1M / -$225.1M) — a short-term directional shift within the window flagged under Timeframe Conflict monitoring (see Market Regime / Risk Analysis)." data-ja="7D NET（+$245.3M）はT-1/T-2の日次実測（-$240.1M/-$225.1M）と内部的に乖離しており、短期内部の方向転換としてTimeframe Conflictの注視対象（MARKET_REGIME／RISK_ANALYSIS参照）。">7D NET (+$245.3M) diverges internally from T-1/T-2 daily actuals (-$240.1M / -$225.1M) — a short-term directional shift within the window flagged under Timeframe Conflict monitoring (see Market Regime / Risk Analysis).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MARKET_MOMENTUM_AND_FRAGILITY -->
+  <section id="sec-5">
+    <div class="section-title"><span class="num">5</span><span data-en="Market Momentum & Fragility" data-ja="市場モメンタムと脆弱性">Market Momentum & Fragility</span></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title" data-en="Velocity" data-ja="速度">Velocity</div>
+        <div class="card-value"><span class="velocity-icon" style="color:var(--alert-red);">↓↓</span> <span class="badge badge-alert" data-en="Accelerating" data-ja="加速中">Accelerating</span></div>
+        <div class="card-comment" data-en="ETF NET outflow worsening: T-2 -$225.1M → T-1 -$240.1M" data-ja="ETF NET流出 T-2：-$225.1M→T-1：-$240.1Mへ悪化幅拡大">ETF NET outflow worsening: T-2 -$225.1M → T-1 -$240.1M</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Price Elasticity" data-ja="価格弾力性">Price Elasticity</div>
+        <div class="card-value">🛡️ <span data-en="High Absorption" data-ja="高吸収">High Absorption</span></div>
+        <div class="card-comment" data-en="Despite rising outflows, T-1→T price change +0.02% shows the decline has stalled." data-ja="流出増加にも関わらずT-1→T価格変化+0.02%で下落停止。">Despite rising outflows, T-1→T price change +0.02% shows the decline has stalled.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Toxic Imbalance" data-ja="トキシック・インバランス">Toxic Imbalance</div>
+        <span class="badge badge-bearish" data-en="Long Liquidation Risk" data-ja="ロング清算リスク">Long Liquidation Risk</span>
+        <div class="card-comment" data-en="Composite of weekly price -1.07%, OI +2.61%, Funding Rate marginal +0.0001pt, continued ETF outflow. FR change is minor, so signal strength is weak." data-ja="週次価格-1.07%、OI+2.61%、FR微増+0.0001pt、ETF流出継続の複合。FR変化は僅少でシグナル強度は弱。">Composite of weekly price -1.07%, OI +2.61%, Funding Rate marginal +0.0001pt, continued ETF outflow. FR change is minor, so signal strength is weak.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Short Squeeze Fakeout" data-ja="ショートスクイーズ・フェイクアウト">Short Squeeze Fakeout</div>
+        <span class="badge badge-neutral" data-en="Not Applicable" data-ja="非該当">Not Applicable</span>
+        <div class="card-comment" data-en="No price increase observed; Funding Rate remains in positive territory." data-ja="価格上昇なし、FRはプラス圏。">No price increase observed; Funding Rate remains in positive territory.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MARKET_HEALTH -->
+  <section id="sec-6">
+    <div class="section-title"><span class="num">6</span><span data-en="Market Health" data-ja="マーケットヘルス">Market Health</span></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title" data-en="Liquidity Health" data-ja="流動性ヘルス">Liquidity Health</div>
+        <span class="badge badge-neutral" data-en="Mixed / Weak" data-ja="弱含み / Mixed">Mixed / Weak</span>
+        <div class="card-comment" data-en="Stablecoin Dominance fell -6.71% yet price stayed flat-to-soft; no clear evidence of capital rotating back into BTC." data-ja="Stablecoin Dominance -6.71%低下も価格は横ばい〜軟調、資金のBTC還流証跡なし。">Stablecoin Dominance fell -6.71% yet price stayed flat-to-soft; no clear evidence of capital rotating back into BTC.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Leverage Health" data-ja="レバレッジヘルス">Leverage Health</div>
+        <span class="badge badge-bearish" data-en="Caution" data-ja="要注意">Caution</span>
+        <div class="card-comment" data-en="OI +2.61% vs weekly price -1.07% — OI rising without price confirmation." data-ja="OI+2.61% vs 価格週次-1.07%、価格非追随のOI増加。">OI +2.61% vs weekly price -1.07% — OI rising without price confirmation.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Exchange Health" data-ja="取引所ヘルス">Exchange Health</div>
+        <span class="badge badge-neutral" data-en="Neutral / Stable" data-ja="中立 / 安定">Neutral / Stable</span>
+        <div class="card-comment" data-en="Reserve +0.02% vs T-7, -0.06% vs T-30 — no major supply pressure." data-ja="Reserve T-7比+0.02%、T-30比-0.06%、大きな供給圧力なし。">Reserve +0.02% vs T-7, -0.06% vs T-30 — no major supply pressure.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Demand Health" data-ja="需要ヘルス">Demand Health</div>
+        <span class="badge badge-bearish" data-en="Weak" data-ja="弱い">Weak</span>
+        <div class="card-comment" data-en="Coinbase Premium worsened to -0.1001 (from T-10: -0.074); Funding Rate near-neutral at 0.0045%." data-ja="Coinbase Premium -0.1001に悪化（T-10：-0.074）、Funding Rateはほぼ中立0.0045%。">Coinbase Premium worsened to -0.1001 (from T-10: -0.074); Funding Rate near-neutral at 0.0045%.</div>
+      </div>
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-title" data-en="Carry Health" data-ja="キャリーヘルス">Carry Health</div>
+        <span class="badge badge-bearish" data-en="Institutional Capital Flight" data-ja="機関資金逃避">Institutional Capital Flight</span>
+        <div class="cme-compare">
+          <span class="cme-val">CME Basis (1.482%)</span>
+          <span>&lt;</span>
+          <span class="ff-val">FF Rate (3.50-3.75%)</span>
+        </div>
+        <div class="card-comment" data-en="Negative carry / capital flight. T-7 basis 1.606% → T basis 1.482%, continuing to worsen." data-ja="負のキャリー・資金逃避。T-7比1.606%→1.482%へ悪化継続。">Negative carry / capital flight. T-7 basis 1.606% → T basis 1.482%, continuing to worsen.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABSORPTION_ANALYSIS -->
+  <section id="sec-7">
+    <div class="section-title"><span class="num">7</span><span data-en="Absorption Analysis" data-ja="吸収分析">Absorption Analysis</span></div>
+    <div class="card">
+      <div class="card-title" data-en="Pattern" data-ja="パターン">Pattern</div>
+      <div class="card-value" style="font-size:16px;" data-en="Temporary Absorption" data-ja="一時的吸収">Temporary Absorption</div>
+      <div class="card-comment" data-en="ETF outflow increasing AND price stable AND Spot CVD (10D) negative -0.06B." data-ja="ETF流出増加 AND 価格安定 AND Spot CVD[10D]ネガティブ -0.06B。">ETF outflow increasing AND price stable AND Spot CVD (10D) negative -0.06B.</div>
+      <div style="margin-top:14px;">
+        <span class="badge badge-neutral" data-en="Absorption Level: Weak-Moderate" data-ja="吸収レベル：弱〜中">Absorption Level: Weak-Moderate</span>
+        <span class="badge badge-info" data-en="Hidden Buyer Probability: Moderate" data-ja="隠れ買い手確率：中">Hidden Buyer Probability: Moderate</span>
+      </div>
+      <div class="card-comment" data-en="LTH 30D net +11,903 BTC continues to increase, though pace is decelerating." data-ja="LTH30D+11,903BTCで純増継続も増加ペースは減速。">LTH 30D net +11,903 BTC continues to increase, though pace is decelerating.</div>
+      <div class="card-comment" data-en="Interpretation: Absorption occurred despite accelerating ETF outflow keeping price flat. Given continued Coinbase Premium and Apparent Demand deterioration, this reads as passive/temporary absorption rather than conviction buying." data-ja="Interpretation: ETF流出加速下でも価格横ばい維持で一定の吸収発生。Coinbase Premium・Apparent Demandの悪化継続を踏まえるとConviction Buyingでなく受動的・一時的吸収。">Interpretation: ETF flow outflow accelerating yet price held flat, indicating some absorption occurred. Given continued Coinbase Premium and Apparent Demand deterioration, this reads as passive/temporary absorption rather than conviction buying.</div>
+      <span class="toggle-more" onclick="toggleText('abs-full')" data-en="...Read more" data-ja="...続きを読む">...Read more</span>
+      <div class="full-text" id="abs-full" data-en="Combined with the decline in Stablecoin Total Supply (T-30), a borderline risk remains that this could convert into a Thin Liquidity Fakeout." data-ja="Stablecoin Total Supply(T-30)減少との組合せでThin Liquidity Fakeoutへ転化するリスクも境界的に残存。">Combined with the decline in Stablecoin Total Supply (T-30), a borderline risk remains that this could convert into a Thin Liquidity Fakeout.</div>
+    </div>
+  </section>
+
+  <!-- 8. SELLER_EXHAUSTION -->
+  <section id="sec-8">
+    <div class="section-title"><span class="num">8</span><span data-en="Seller Exhaustion" data-ja="売り手消耗">Seller Exhaustion</span></div>
+    <div class="card">
+      <div class="grid grid-2">
+        <div>
+          <div class="card-title" data-en="Leverage Flush" data-ja="レバレッジフラッシュ">Leverage Flush</div>
+          <span class="badge badge-neutral" data-en="Not Applicable" data-ja="非該当">Not Applicable</span>
+          <div class="card-comment" data-en="OI is rising, not falling." data-ja="OI上昇のため。">OI is rising, not falling.</div>
+        </div>
+        <div>
+          <div class="card-title" data-en="Seller Exhaustion Candidate" data-ja="売り手消耗候補">Seller Exhaustion Candidate</div>
+          <span class="badge badge-neutral" data-en="Indeterminate" data-ja="判定不可">Indeterminate</span>
+          <div class="card-comment" data-en="Long Liquidation $217M (79.2% of 24H) is elevated, but no prior-day data to confirm an 'increase'." data-ja="Long Liquidation$217M[24H比率79.2%]は高水準だが前日比データなしで増加確証不可。">Long Liquidation $217M (79.2% of 24H) is elevated, but no prior-day data to confirm an 'increase'.</div>
+        </div>
+        <div>
+          <div class="card-title" data-en="Seller Fatigue" data-ja="売り手疲弊">Seller Fatigue</div>
+          <span class="badge badge-bearish" data-en="Applicable" data-ja="該当">Applicable</span>
+          <div class="card-comment" data-en="ETF outflow continues AND price reaction dulled (T-1→T only +0.02%)." data-ja="ETF流出継続 AND 価格反応鈍化[T-1→T+0.02%のみ]。">ETF outflow continues AND price reaction dulled (T-1→T only +0.02%).</div>
+        </div>
+        <div>
+          <div class="card-title" data-en="Distribution Pressure Weakening" data-ja="分配圧力の弱化">Distribution Pressure Weakening</div>
+          <span class="badge badge-neutral" data-en="Indeterminate" data-ja="判定不可">Indeterminate</span>
+          <div class="card-comment" data-en="Exchange Reserve direction is unstable across T-7/T-30." data-ja="Exchange ReserveはT-7/T-30で方向不安定。">Exchange Reserve direction is unstable across T-7/T-30.</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-bearish" data-en="Seller Status: Fatigue" data-ja="Seller Status：Fatigue">Seller Status: Fatigue</span>
+        <span class="badge badge-info" data-en="Exhaustion Probability: Moderate" data-ja="Exhaustion Probability：Moderate">Exhaustion Probability: Moderate</span>
+      </div>
+      <div class="card-comment" data-en="Interpretation: Some signs of seller exhaustion exist, but continued demand deterioration means full Exhaustion has not been confirmed." data-ja="売り手消耗の兆候はあるが需要指標悪化継続によりExhaustion確定には未到達。">Interpretation: Some signs of seller exhaustion exist, but continued demand deterioration means full Exhaustion has not been confirmed.</div>
+    </div>
+  </section>
+
+  <!-- 9. EARLY_BOTTOM_DETECTION -->
+  <section id="sec-9">
+    <div class="section-title"><span class="num">9</span><span data-en="Early Bottom Detection" data-ja="早期底値検知">Early Bottom Detection</span></div>
+    <div class="card">
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div class="card-value" style="font-size:30px;">5<span style="font-size:16px; color:var(--text-sub);">/8</span></div>
+        <div>
+          <span class="badge badge-neutral" data-en="Formation Stage: Moderate" data-ja="形成段階：中程度">Formation Stage: Moderate</span>
+          <span class="badge badge-info" data-en="Probability: Moderate" data-ja="確率：中程度">Probability: Moderate</span>
+        </div>
+      </div>
+      <div class="strength-bar"><div class="strength-fill" style="width:62.5%; background:var(--yellow);"></div></div>
+
+      <div class="bd-cols" style="margin-top:16px;">
+        <div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="ETF Outflow Persists" data-ja="ETF流出継続">ETF Outflow Persists</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Price Decline Slows" data-ja="価格下落鈍化">Price Decline Slows</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Funding Near Zero" data-ja="Fundingほぼゼロ">Funding Near Zero</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Stablecoin Dominance Stops Rising (12.682%→11.831%)" data-ja="Stablecoin Dominance上昇停止（12.682%→11.831%）">Stablecoin Dominance Stops Rising (12.682%→11.831%)</span></div>
+        </div>
+        <div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="OI Falling (+2.61% actual)" data-ja="OI下落（実際は+2.61%）">OI Falling (+2.61% actual)</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="Demand Deterioration Slowing" data-ja="需要悪化鈍化">Demand Deterioration Slowing</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Price Sensitivity to ETF Outflows Falls" data-ja="ETF流出への価格感応度低下">Price Sensitivity to ETF Outflows Falls</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="Coinbase Premium Improves (-0.074→-0.1001)" data-ja="Coinbase Premium改善（-0.074→-0.1001）">Coinbase Premium Improves (-0.074→-0.1001)</span></div>
+        </div>
+      </div>
+      <div class="card-comment" style="margin-top:14px;" data-en="Key Drivers: Falling price sensitivity, neutral funding, and declining Stablecoin Dominance are positives. Rising OI, accelerating Apparent Demand deterioration (-201.19K vs 30SMA -145.09K), and continued Coinbase Premium weakness are negatives — keeping it short of Strong." data-ja="Key Drivers: 価格感応度低下・Funding中立・Stablecoin Dominance低下がプラス要因。OI増加とApparent Demand加速悪化（-201.19K が30SMA -145.09Kより悪化拡大）、Coinbase Premium継続悪化がマイナス要因でStrongには未到達。">Key Drivers: Falling price sensitivity, neutral funding, and declining Stablecoin Dominance are positives. Rising OI, accelerating Apparent Demand deterioration (-201.19K vs 30SMA -145.09K), and continued Coinbase Premium weakness are negatives — keeping it short of Strong.</div>
+    </div>
+  </section>
+
+  <!-- 10. LIQUIDITY_QUALITY -->
+  <section id="sec-10">
+    <div class="section-title"><span class="num">10</span><span data-en="Liquidity Quality & Microstructure" data-ja="流動性品質と市場構造">Liquidity Quality & Microstructure</span></div>
+    <div class="card">
+      <div class="card-title" data-en="Classification" data-ja="分類">Classification</div>
+      <span class="badge badge-bearish" data-en="Weak Liquidity" data-ja="弱い流動性">Weak Liquidity</span>
+      <div class="card-comment" data-en="Basis: Stablecoin Total Supply (T-30) -$3.236B (-1.03%) AND continued ETF NET outflow." data-ja="Basis: Stablecoin Total Supply(T-30比)-$3.236B(-1.03%) AND ETF NET流出継続。">Basis: Stablecoin Total Supply (T-30) -$3.236B (-1.03%) AND continued ETF NET outflow.</div>
+      <div class="card-comment" data-en="Note (actuals-priority rule): T-7 shows a short-term rebound of +$0.391B (+0.13%), but the classification prioritizes the medium-term (T-30) trend." data-ja="Note(実測値優先ルール): T-7比では+$0.391B(+0.13%)で短期反発も観測されるが、判定は中期トレンド(T-30)を優先。">Note (actuals-priority rule): T-7 shows a short-term rebound of +$0.391B (+0.13%), but the classification prioritizes the medium-term (T-30) trend.</div>
+    </div>
+  </section>
+
+  <!-- 11. TOP_SIGNALS -->
+  <section id="sec-11">
+    <div class="section-title"><span class="num">11</span><span data-en="Top Signals" data-ja="主要シグナル">Top Signals</span></div>
+    <div class="card">
+      <div class="grid" style="grid-template-columns:1fr; gap:10px;">
+        <div class="bd-item"><span class="bd-check no">⛔</span><span data-en="Structural Veto: CME Basis (1.482%) < Fed Funds Rate (3.50-3.75%)" data-ja="Structural Veto該当: CME Basis(1.482%) < Fed Funds Rate(3.50-3.75%)">Structural Veto: CME Basis (1.482%) < Fed Funds Rate (3.50-3.75%)</span></div>
+        <div class="bd-item"><span class="bd-check no">⛔</span><span data-en="Structural Veto: Stablecoin Total Supply Change (T-30) < 0" data-ja="Structural Veto該当: Stablecoin Total Supply Change(T-30) < 0">Structural Veto: Stablecoin Total Supply Change (T-30) < 0</span></div>
+        <div class="bd-item"><span class="bd-check no">🔻</span><span data-en="ETF Regime: Broad Institutional Retreat, 30D NET -$2,170.7M" data-ja="ETF_REGIME：Broad Institutional Retreat、30D NET -$2,170.7M">ETF Regime: Broad Institutional Retreat, 30D NET -$2,170.7M</span></div>
+        <div class="bd-item"><span class="bd-check no">🔻</span><span data-en="Macro Quadrant A + continued ETF outflow triggers forced Portfolio downgrade condition" data-ja="Macro[象限A]+ETF流出継続でPortfolio強制ダウングレード条件成立">Macro Quadrant A + continued ETF outflow triggers forced Portfolio downgrade condition</span></div>
+        <div class="bd-item"><span class="bd-check no">🔻</span><span data-en="Cycle Trigger: MVRV 1.23<1.5 AND Puell 0.79<0.8 → Bear Transition confirmed" data-ja="Cycle Trigger: MVRV1.23<1.5 AND Puell0.79<0.8 → Bear Transition確定">Cycle Trigger: MVRV 1.23<1.5 AND Puell 0.79<0.8 → Bear Transition confirmed</span></div>
+        <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Bullish Counter: LTH Supply Chg (30D) +11,903 BTC — continued net accumulation" data-ja="Bullish Counter: LTH Supply Chg(30D)+11,903BTCで純増継続">Bullish Counter: LTH Supply Chg (30D) +11,903 BTC — continued net accumulation</span></div>
+        <div class="bd-item"><span class="bd-check no">🔻</span><span data-en="Long Liquidations ratio 79.2% — downside Toxic Imbalance" data-ja="Long Liquidations比率79.2%、下方Toxic Imbalance">Long Liquidations ratio 79.2% — downside Toxic Imbalance</span></div>
+        <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Price maintains above 200W SMA / 50D SMA (+1.23%/+1.48%)" data-ja="価格は200W SMA/50D SMAの上を維持(+1.23%/+1.48%)">Price maintains above 200W SMA / 50D SMA (+1.23%/+1.48%)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. STRUCTURAL_DIVERGENCES -->
+  <section id="sec-12">
+    <div class="section-title"><span class="num">12</span><span data-en="Structural Divergences" data-ja="構造的乖離">Structural Divergences</span></div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">ETF vs Price</div>
+        <span class="badge badge-bearish" data-en="Divergence" data-ja="乖離">Divergence</span>
+        <span class="badge badge-alert" data-en="Possible Trap" data-ja="トラップの可能性">Possible Trap</span>
+        <div class="card-comment" data-en="Outflow accelerating vs price flat. Risk Level: Moderate." data-ja="流出加速 vs 価格横ばい。Risk Level: Moderate。">Outflow accelerating vs price flat. Risk Level: Moderate.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Coinbase Premium vs ETF</div>
+        <span class="badge badge-neutral" data-en="Normal Structure" data-ja="正常構造">Normal Structure</span>
+        <div class="card-comment" data-en="Both negative, consistent." data-ja="両者ネガティブで整合。">Both negative, consistent.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Funding vs Spot CVD</div>
+        <span class="badge badge-neutral" data-en="Normal Structure" data-ja="正常構造">Normal Structure</span>
+        <div class="card-comment" data-en="Both neutral-to-mixed." data-ja="共に中立〜mixed。">Both neutral-to-mixed.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">OI vs Price</div>
+        <span class="badge badge-bearish" data-en="Divergence" data-ja="乖離">Divergence</span>
+        <span class="badge badge-alert" data-en="Toxic Imbalance (Long Liquidation Risk)" data-ja="Toxic Imbalance（ロング清算リスク）">Toxic Imbalance (Long Liquidation Risk)</span>
+        <div class="card-comment" data-en="OI +2.61% vs weekly price -1.07%. Risk Level: Elevated." data-ja="OI+2.61% vs 価格週次-1.07%。Risk Level: Elevated。">OI +2.61% vs weekly price -1.07%. Risk Level: Elevated.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">DXY vs BTC</div>
+        <span class="badge badge-neutral" data-en="Normal Structure" data-ja="正常構造">Normal Structure</span>
+        <div class="card-comment" data-en="DXY rising and soft price are consistent." data-ja="DXY上昇と価格軟調は整合的。">DXY rising and soft price are consistent.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Stablecoin Dominance vs BTC</div>
+        <span class="badge badge-bearish" data-en="Divergence" data-ja="乖離">Divergence</span>
+        <div class="card-comment" data-en="Dominance -6.71% yet price hasn't benefited. Risk Level: Moderate." data-ja="Dominance-6.71%低下も価格は恩恵を受けず。Risk Level: Moderate。">Dominance -6.71% yet price hasn't benefited. Risk Level: Moderate.</div>
+        <span class="toggle-more" onclick="toggleText('sd-full')" data-en="...Read more" data-ja="...続きを読む">...Read more</span>
+        <div class="full-text" id="sd-full" data-en="Interpretation: Capital may be exiting stablecoin-denominated holdings without flowing back into BTC, reinforcing the Weak Liquidity classification." data-ja="Interpretation：資金がStable建てから流出もBTCへ還流していない可能性、Weak Liquidity判定を補強。">Interpretation: Capital may be exiting stablecoin-denominated holdings without flowing back into BTC, reinforcing the Weak Liquidity classification.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">NUPL vs Price</div>
+        <span class="badge badge-neutral" data-en="Normal Structure" data-ja="正常構造">Normal Structure</span>
+        <div class="card-comment" data-en="NUPL 0.19 is consistent with the current price level." data-ja="NUPL0.19は現在価格水準と整合。">NUPL 0.19 is consistent with the current price level.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">STH RP vs Spot Demand</div>
+        <span class="badge badge-neutral" data-en="Normal Structure" data-ja="正常構造">Normal Structure</span>
+        <div class="card-comment" data-en="STH RP -5.71% (unrealized loss zone) is consistent with Coinbase Premium / Apparent Demand deterioration." data-ja="STH RP比-5.71%の含み損圏、Coinbase Premium/Apparent Demand悪化と整合。">STH RP -5.71% (unrealized loss zone) is consistent with Coinbase Premium / Apparent Demand deterioration.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. BOTTOM_DETECTION -->
+  <section id="sec-13">
+    <div class="section-title"><span class="num">13</span><span data-en="Bottom Detection" data-ja="底値検知">Bottom Detection</span></div>
+    <div class="card bd-warn-bg">
+      <div style="text-align:center; margin-bottom:16px;">
+        <span class="badge badge-neutral" style="font-size:14px; padding:8px 18px;" data-en="Status: Possible Bottom (Confirmed Bottom Not Met)" data-ja="Status：候補（確定は未充足）">Status: Possible Bottom (Confirmed Bottom Not Met)</span>
+      </div>
+      <div class="bd-cols">
+        <div>
+          <div class="bd-col-title" data-en="Possible Bottom" data-ja="候補（Possible）">Possible Bottom</div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="MVRV < 1.5 (1.23)" data-ja="MVRV < 1.5（1.23）">MVRV < 1.5 (1.23)</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Fear & Greed < 30 (26)" data-ja="Fear&Greed < 30（26）">Fear & Greed < 30 (26)</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Funding Reset (0.0045%)" data-ja="Funding Reset（0.0045%）">Funding Reset (0.0045%)</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="Price near STH RP (partial, -5.71% gap)" data-ja="Price near STH RP（準該当、-5.71%乖離）">Price near STH RP (partial, -5.71% gap)</span></div>
+        </div>
+        <div>
+          <div class="bd-col-title" data-en="Confirmed Bottom" data-ja="確定（Confirmed）">Confirmed Bottom</div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="ETF Inflow Recovery" data-ja="ETF Inflow回復">ETF Inflow Recovery</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="Coinbase Premium Positive" data-ja="Coinbase Premium Positive">Coinbase Premium Positive</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="Spot CVD Recovery (unclear, only 30D positive)" data-ja="Spot CVD回復（不明瞭、30Dのみプラス）">Spot CVD Recovery (unclear, only 30D positive)</span></div>
+          <div class="bd-item"><span class="bd-check yes">✅</span><span data-en="LTH Net Position > 0 (+11,903 BTC)" data-ja="LTH Net Position>0（+11,903BTC）">LTH Net Position > 0 (+11,903 BTC)</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="Stablecoin Supply > 0 (unclear, only T-7 slight increase)" data-ja="Stablecoin Supply>0（不明瞭、T-7のみ微増）">Stablecoin Supply > 0 (unclear, only T-7 slight increase)</span></div>
+          <div class="bd-item"><span class="bd-check no">✗</span><span data-en="CME Basis > FF Rate" data-ja="CME Basis>FF Rate">CME Basis > FF Rate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. CYCLE_POSITION -->
+  <section id="sec-14">
+    <div class="section-title"><span class="num">14</span><span data-en="Cycle Position" data-ja="サイクル位置">Cycle Position</span></div>
+    <div class="card cycle-center">
+      <span class="badge badge-bearish cycle-badge-big" data-en="Bear Transition" data-ja="弱気転換期">Bear Transition</span>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:10px;">
+        <span class="badge badge-neutral" data-en="Capitulation: Not Applicable" data-ja="Capitulation判定：非該当">Capitulation: Not Applicable</span>
+        <span class="badge badge-bearish" data-en="Bear Transition: Applicable" data-ja="Bear Transition判定：該当">Bear Transition: Applicable</span>
+      </div>
+      <div class="card-comment" style="max-width:520px;" data-en="Capitulation not met: NUPL 0.19 ≥ 0, MVRV 1.23 ≥ 1.0, ATH Drawdown -49.17% ≥ -57.5%. Bear Transition met: MVRV 1.23 < 1.5 OR Puell 0.79 < 0.8, while 200W SMA remains unbroken." data-ja="Capitulation判定：非該当（NUPL0.19≥0、MVRV1.23≥1.0、ATH Drawdown-49.17%≥-57.5%）。Bear Transition判定：該当（MVRV1.23<1.5 OR Puell0.79<0.8、200W SMAは未割れ）。">Capitulation not met: NUPL 0.19 ≥ 0, MVRV 1.23 ≥ 1.0, ATH Drawdown -49.17% ≥ -57.5%. Bear Transition met: MVRV 1.23 < 1.5 OR Puell 0.79 < 0.8, while 200W SMA remains unbroken.</div>
+      <div class="card-comment" style="max-width:520px;" data-en="Note: Long-term indicators (Puell/MVRV) confirm Bear Transition, while the 200W SMA holding (+1.23%) indicates this is not a full structural breakdown phase." data-ja="Note: 長期指標(Puell/MVRV)がBear Transitionを確定させる一方、200W SMAは維持(+1.23%)され完全な構造崩壊局面ではない。">Note: Long-term indicators (Puell/MVRV) confirm Bear Transition, while the 200W SMA holding (+1.23%) indicates this is not a full structural breakdown phase.</div>
+    </div>
+  </section>
+
+  <!-- 15. RISK_ANALYSIS -->
+  <section id="sec-15">
+    <div class="section-title"><span class="num">15</span><span data-en="Risk Analysis" data-ja="リスク分析">Risk Analysis</span></div>
+
+    <div class="veto-banner">
+      <div class="veto-title">⛔ <span data-en="Structural Veto Status: ACTIVE (2/3)" data-ja="構造的拒絶条件発動中：ACTIVE (2/3)">Structural Veto Status: ACTIVE (2/3)</span></div>
+      <div class="veto-conditions">
+        <div class="veto-cond"><span class="mark-yes">●</span><span data-en="CME Basis (1.482%) < FF Rate (3.50-3.75%): Applicable" data-ja="CME Basis(1.482%)<FF Rate(3.50-3.75%)：該当">CME Basis (1.482%) < FF Rate (3.50-3.75%): Applicable</span></div>
+        <div class="veto-cond"><span class="mark-no">●</span><span data-en="LTH Net Position Change < -10,000 BTC: Not Applicable (+11,903.49 BTC)" data-ja="LTH Net Position Change<-10,000BTC：非該当(+11,903.49BTC)">LTH Net Position Change < -10,000 BTC: Not Applicable (+11,903.49 BTC)</span></div>
+        <div class="veto-cond"><span class="mark-yes">●</span><span data-en="Stablecoin Total Supply Change < 0: Applicable (T-30 basis, -$3.236B)" data-ja="Stablecoin Total Supply Change<0：該当(T-30基準-$3.236B)">Stablecoin Total Supply Change < 0: Applicable (T-30 basis, -$3.236B)</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title" data-en="Macro Override" data-ja="マクロ・オーバーライド">Macro Override</div>
+        <span class="badge badge-danger" data-en="Applicable" data-ja="該当">Applicable</span>
+        <div class="card-comment" data-en="Quadrant A AND continued ETF outflow forces Portfolio downgrade to Risk Reduction or below." data-ja="[象限A] AND ETF流出継続 → Portfolio強制的にRisk Reduction以下へダウングレード(該当)。">Quadrant A AND continued ETF outflow forces Portfolio downgrade to Risk Reduction or below.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="Toxic Imbalance" data-ja="Toxic Imbalance">Toxic Imbalance</div>
+        <span class="badge badge-bearish" data-en="Long Liquidation Risk (Moderate)" data-ja="ロング清算リスク（Moderate）">Long Liquidation Risk (Moderate)</span>
+      </div>
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-title" data-en="Liquidation Cluster Proximity" data-ja="清算クラスタ近接度">Liquidation Cluster Proximity</div>
+        <div class="card-comment" data-en="Long liquidation cluster $63.7K (-0.62% vs current price); Short liquidation cluster $64.7K (+0.94%). Both are near current price, raising volatility expansion risk." data-ja="Long清算帯$63.7K(現在価格比-0.62%)、Short清算帯$64.7K(+0.94%)、双方近接でボラティリティ拡大リスクあり。">Long liquidation cluster $63.7K (-0.62% vs current price); Short liquidation cluster $64.7K (+0.94%). Both are near current price, raising volatility expansion risk.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. SCENARIO_TABLE -->
+  <section id="sec-16">
+    <div class="section-title"><span class="num">16</span><span data-en="Scenario Table" data-ja="シナリオ分析">Scenario Table</span></div>
+    <div class="grid grid-2">
+
+      <div class="scenario-card bullish">
+        <div class="scenario-head">
+          <span class="scenario-name" data-en="Bullish" data-ja="強気">Bullish</span>
+          <span class="scenario-prob" style="color:var(--green);">15%</span>
+        </div>
+        <div class="scenario-field"><b data-en="Trigger" data-ja="トリガー">Trigger</b><span data-en="ETF Regime Shift (Pure Institutional Demand), CME Basis > FF Rate recovery, Coinbase Premium turns positive" data-ja="ETF Regime Shift(Pure Institutional Demand)、CME Basis>FF Rate回復、Coinbase Premium転положительный">ETF Regime Shift (Pure Institutional Demand), CME Basis > FF Rate recovery, Coinbase Premium turns positive</span></div>
+        <div class="scenario-field"><b data-en="Continuation" data-ja="継続条件">Continuation</b><span data-en="Reclaim 200D SMA ($72.26K) / Weekly 20EMA ($69.91K), accelerated LTH accumulation" data-ja="200D SMA($72.26K)・Weekly20EMA($69.91K)奪還、LTH加速蓄積">Reclaim 200D SMA ($72.26K) / Weekly 20EMA ($69.91K), accelerated LTH accumulation</span></div>
+        <div class="scenario-field"><b data-en="Failure" data-ja="失敗条件">Failure</b><span data-en="Rejection at 50D SMA / 200W SMA band, ETF outflow resurgence" data-ja="50D SMA/200W SMA帯での反落、ETF流出再燃">Rejection at 50D SMA / 200W SMA band, ETF outflow resurgence</span></div>
+        <div class="scenario-field"><b data-en="Key Drivers" data-ja="主要ドライバー">Key Drivers</b><span data-en="ETF Flow reversal, Carry normalization, Macro shift to Quadrant D" data-ja="ETF Flow反転、Carry正常化、Macro象限D転換">ETF Flow reversal, Carry normalization, Macro shift to Quadrant D</span></div>
+        <div class="scenario-field"><b data-en="Price Range" data-ja="価格レンジ">Price Range</b>$67.0K–$76.0K</div>
+        <div class="scenario-field"><b data-en="Action" data-ja="アクション">Action</b><span data-en="Scale In after confirming ETF Regime shift" data-ja="ETF Regime転換確認後のScale In">Scale In after confirming ETF Regime shift</span></div>
+      </div>
+
+      <div class="scenario-card base">
+        <div class="scenario-head">
+          <span class="scenario-name" data-en="Base" data-ja="ベース">Base</span>
+          <span class="scenario-prob" style="color:#8A6A0E;">45%</span>
+        </div>
+        <div class="scenario-field"><b data-en="Trigger" data-ja="トリガー">Trigger</b><span data-en="Continued range within current Bear Transition, ETF outflow continues but decelerates" data-ja="現行Bear Transition内レンジ推移継続、ETF流出は継続も減速">Continued range within current Bear Transition, ETF outflow continues but decelerates</span></div>
+        <div class="scenario-field"><b data-en="Continuation" data-ja="継続条件">Continuation</b><span data-en="Range trading between 50D SMA and Weekly 20EMA, Early Bottom formation continues (Moderate)" data-ja="50D SMA-Weekly20EMA間でのレンジ推移、Early Bottom形成継続(Moderate)">Range trading between 50D SMA and Weekly 20EMA, Early Bottom formation continues (Moderate)</span></div>
+        <div class="scenario-field"><b data-en="Failure" data-ja="失敗条件">Failure</b><span data-en="Break below 200W SMA ($63.32K), drift toward Realized Price" data-ja="200W SMA($63.32K)割れでRealized Price方向へ下振れ">Break below 200W SMA ($63.32K), drift toward Realized Price</span></div>
+        <div class="scenario-field"><b data-en="Key Drivers" data-ja="主要ドライバー">Key Drivers</b><span data-en="Continued Structural Veto, decelerating ETF Broad Institutional Retreat, coexistence of short-term price stability and long-term Bear Transition (not contradictory)" data-ja="Structural Veto継続、ETF Broad Institutional Retreat減速、短期の価格安定と長期Bear Transitionの併存(矛盾ではなく共存)">Continued Structural Veto, decelerating ETF Broad Institutional Retreat, coexistence of short-term price stability and long-term Bear Transition (not contradictory)</span></div>
+        <div class="scenario-field"><b data-en="Price Range" data-ja="価格レンジ">Price Range</b>$60.0K–$68.0K</div>
+        <div class="scenario-field"><b data-en="Action" data-ja="アクション">Action</b><span data-en="Risk Reduction, maintain core position, hold off new aggressive entries" data-ja="Risk Reduction、コアポジション維持、新規積極エントリー見送り">Risk Reduction, maintain core position, hold off new aggressive entries</span></div>
+      </div>
+
+      <div class="scenario-card bearish">
+        <div class="scenario-head">
+          <span class="scenario-name" data-en="Bearish" data-ja="弱気">Bearish</span>
+          <span class="scenario-prob" style="color:var(--terracotta);">30%</span>
+        </div>
+        <div class="scenario-field"><b data-en="Trigger" data-ja="トリガー">Trigger</b><span data-en="ETF Regime shift to Institutional Exit (NET ≤ -$300M), continued Carry deterioration, Quadrant A persists, Long liquidation cluster $63.7K gets swept" data-ja="ETF_REGIME Institutional Exit移行(NET≤-$300M)、Carry悪化継続、象限A継続、Long清算帯$63.7K巻込み">ETF Regime shift to Institutional Exit (NET ≤ -$300M), continued Carry deterioration, Quadrant A persists, Long liquidation cluster $63.7K gets swept</span></div>
+        <div class="scenario-field"><b data-en="Continuation" data-ja="継続条件">Continuation</b><span data-en="Break below 200W SMA / 50D SMA, decline toward Realized Price ($52.46K)" data-ja="200W SMA/50D SMA割れ、Realized Price($52.46K)方向へ下落">Break below 200W SMA / 50D SMA, decline toward Realized Price ($52.46K)</span></div>
+        <div class="scenario-field"><b data-en="Failure (reversal)" data-ja="失敗（反転条件）">Failure (reversal)</b><span data-en="Accelerated LTH accumulation, ETF Flow stabilization" data-ja="LTH蓄積加速、ETF Flow安定化">Accelerated LTH accumulation, ETF Flow stabilization</span></div>
+        <div class="scenario-field"><b data-en="Key Drivers" data-ja="主要ドライバー">Key Drivers</b><span data-en="Compound Structural Veto, resolution of OI-Price Toxic Imbalance (via liquidation cascade), deepening Stablecoin liquidity contraction" data-ja="Structural Veto複合、OI-Price Toxic Imbalance解消(清算カスケード形態)、Stablecoin流動性収縮深化">Compound Structural Veto, resolution of OI-Price Toxic Imbalance (via liquidation cascade), deepening Stablecoin liquidity contraction</span></div>
+        <div class="scenario-field"><b data-en="Price Range" data-ja="価格レンジ">Price Range</b>$52.0K–$60.0K</div>
+        <div class="scenario-field"><b data-en="Action" data-ja="アクション">Action</b><span data-en="Hedge Required, reduce leverage exposure, tighten stops" data-ja="Hedge Required、レバレッジエクスポージャー縮小、ストップ厳格化">Hedge Required, reduce leverage exposure, tighten stops</span></div>
+      </div>
+
+      <div class="scenario-card capitulation">
+        <div class="scenario-head">
+          <span class="scenario-name" data-en="Capitulation" data-ja="投降">Capitulation</span>
+          <span class="scenario-prob" style="color:var(--gray);">10%</span>
+        </div>
+        <div class="scenario-field"><b data-en="Trigger" data-ja="トリガー">Trigger</b><span data-en="LTH Net Position turns negative (from current +11,903 BTC), sharp Stablecoin supply decline, ETF Institutional Exit confirmed, macro shock" data-ja="LTH Net Position転落(現状+11,903BTCから反転)、Stablecoin供給急減、ETF Institutional Exit確定、Macroショック">LTH Net Position turns negative (from current +11,903 BTC), sharp Stablecoin supply decline, ETF Institutional Exit confirmed, macro shock</span></div>
+        <div class="scenario-field"><b data-en="Continuation" data-ja="継続条件">Continuation</b><span data-en="Reaches LTH RP ($49.96K) / CVDD ($48.36K) band, MVRV breaks below 1.0, NUPL turns negative" data-ja="LTH RP($49.96K)/CVDD($48.36K)帯到達、MVRV1.0割れ、NUPLマイナス転換">Reaches LTH RP ($49.96K) / CVDD ($48.36K) band, MVRV breaks below 1.0, NUPL turns negative</span></div>
+        <div class="scenario-field"><b data-en="Failure (reversal)" data-ja="失敗（反転条件）">Failure (reversal)</b><span data-en="Fear & Greed < 15, Funding resets from deep negative, ETF Inflow resumes" data-ja="Fear&Greed<15、Funding深いマイナスからのリセット、ETF Inflow再開">Fear & Greed < 15, Funding resets from deep negative, ETF Inflow resumes</span></div>
+        <div class="scenario-field"><b data-en="Key Drivers" data-ja="主要ドライバー">Key Drivers</b><span data-en="Full structural breakdown, downside revision risk to Cycle Position, historical comparison to 2022 low (-78% ATH DD) / 2018 low (-83% ATH DD)" data-ja="構造的全面崩壊、Cycle Position下方修正リスク、2022年安値(-78%ATH DD)/2018年安値(-83%ATH DD)との歴史的対比">Full structural breakdown, downside revision risk to Cycle Position, historical comparison to 2022 low (-78% ATH DD) / 2018 low (-83% ATH DD)</span></div>
+        <div class="scenario-field"><b data-en="Price Range" data-ja="価格レンジ">Price Range</b>$44.0K–$52.0K</div>
+        <div class="scenario-field"><b data-en="Action" data-ja="アクション">Action</b><span data-en="Capital Preservation, hold cash, prepare staged buy orders at LTH RP/CVDD band (only after Confirmed Bottom)" data-ja="Capital Preservation、現金保持、LTH RP/CVDD帯での段階的買い注文準備(Confirmed Bottom確認後)">Capital Preservation, hold cash, prepare staged buy orders at LTH RP/CVDD band (only after Confirmed Bottom)</span></div>
+      </div>
+    </div>
+    <div class="card-comment" style="text-align:center; margin-top:14px;" data-en="Sum Check: 15% + 45% + 30% + 10% = 100%" data-ja="Sum Check: 15%+45%+30%+10%=100%">Sum Check: 15% + 45% + 30% + 10% = 100%</div>
+  </section>
+
+  <!-- 17. PORTFOLIO_DECISION -->
+  <section id="sec-17">
+    <div class="section-title"><span class="num">17</span><span data-en="Portfolio Decision" data-ja="ポートフォリオ判断">Portfolio Decision</span></div>
+
+    <div class="veto-banner">
+      <div class="veto-title">⛔ <span data-en="Structural Veto Condition Active" data-ja="構造的拒絶条件発動中">Structural Veto Condition Active</span></div>
+      <div class="card-comment" style="color:var(--danger-red); font-weight:700;" data-en="Referenced from Risk Analysis: Structural Veto Status ACTIVE (2/3) — CME Basis shortfall and Stablecoin Supply decline are the driving conditions." data-ja="RISK_ANALYSIS参照：Structural Veto Status ACTIVE(2/3)—CME Basis不足とStablecoin Supply減少が該当理由。">Referenced from Risk Analysis: Structural Veto Status ACTIVE (2/3) — CME Basis shortfall and Stablecoin Supply decline are the driving conditions.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" data-en="Decision" data-ja="判断">Decision</div>
+      <span class="badge badge-bearish" style="font-size:15px; padding:8px 18px;" data-en="Risk Reduction" data-ja="リスク削減">Risk Reduction</span>
+      <div class="card-comment" data-en="Basis: Structural Veto (2/3 conditions met) and forced downgrade rule under Macro Quadrant A + continued ETF outflow prevent upgrade above Neutral; Risk Reduction or below is the ceiling. Continued LTH accumulation, 200W SMA holding, and observed absorption mean a further downgrade to Hedge Required/Capital Preservation is not yet warranted." data-ja="Basis: Structural Veto(2/3条件該当)およびMacro象限A+ETF流出継続の強制ダウングレードルールによりNeutral以上への昇格不可、Risk Reduction以下が上限。LTH継続蓄積・200W SMA維持・Absorption観測により現時点でHedge Required/Capital Preservationへのさらなる格下げは見送り。">Basis: Structural Veto (2/3 conditions met) and forced downgrade rule under Macro Quadrant A + continued ETF outflow prevent upgrade above Neutral; Risk Reduction or below is the ceiling. Continued LTH accumulation, 200W SMA holding, and observed absorption mean a further downgrade to Hedge Required/Capital Preservation is not yet warranted.</div>
+
+      <div class="pie-wrap" style="margin-top:24px;">
+        <div class="pie" style="background: conic-gradient(var(--terracotta) 0% 47.5%, var(--accent) 47.5% 100%);"></div>
+        <div class="pie-legend">
+          <div class="pie-legend-item"><span class="dot" style="background:var(--terracotta);"></span> <span data-en="Cash Ratio: 45-50%" data-ja="Cash Ratio：45-50%">Cash Ratio: 45-50%</span></div>
+          <div class="pie-legend-item"><span class="dot" style="background:var(--accent);"></span> <span data-en="BTC Allocation: 50-55%" data-ja="BTC Allocation：50-55%">BTC Allocation: 50-55%</span></div>
+        </div>
+      </div>
+
+      <div class="card-comment" style="text-align:center; margin-top:14px;" data-en="Maximum Expected Drawdown: approx. -20% to -25% vs current price (Realized Price $52.46K – LTH RP $49.96K band, within Bearish/Capitulation scenarios)" data-ja="Maximum Expected Drawdown：現在価格比-20%〜-25%程度(Realized Price$52.46K〜LTH RP$49.96K帯、Bearish/Capitulationシナリオ内想定)">Maximum Expected Drawdown: approx. -20% to -25% vs current price (Realized Price $52.46K – LTH RP $49.96K band, within Bearish/Capitulation scenarios)</div>
+
+      <!-- Buy Zone Visualization -->
+      <div class="card-title" style="margin-top:26px;" data-en="Suggested Buy Zones" data-ja="推奨買いゾーン">Suggested Buy Zones</div>
+      <div class="buyzone-wrap">
+        <div class="buyzone-chart" id="buyzone-chart">
+          <div class="bz-axis-label" style="top:0%;">$67.0K</div>
+          <div class="bz-axis-label" style="top:100%;">$47.0K</div>
+
+          <!-- Zone1: 60.0-63.3K -->
+          <div class="bz-zone" style="top:15%; height:16.5%; background:var(--yellow);" data-en-html='Zone1 (Light) $60.0K–$63.3K' data-ja-html='Zone1（軽度）$60.0K–$63.3K'>
+            <span data-en="Zone1 (Light) $60.0K–$63.3K" data-ja="Zone1（軽度）$60.0K–$63.3K">Zone1 (Light) $60.0K–$63.3K</span>
+          </div>
+          <!-- Zone2: 56.0-60.0K -->
+          <div class="bz-zone" style="top:31.5%; height:20%; background:var(--accent);" data-en-html='Zone2'>
+            <span data-en="Zone2 (Moderate) $56.0K–$60.0K" data-ja="Zone2（中度）$56.0K–$60.0K">Zone2 (Moderate) $56.0K–$60.0K</span>
+          </div>
+          <!-- Zone3: 49.0-52.0K -->
+          <div class="bz-zone" style="top:65%; height:15%; background:var(--danger-red);">
+            <span data-en="Zone3 (Aggressive, post Confirmed Bottom only) $49.0K–$52.0K" data-ja="Zone3（積極、Confirmed Bottom確認後のみ）$49.0K–$52.0K">Zone3 (Aggressive, post Confirmed Bottom only) $49.0K–$52.0K</span>
+          </div>
+
+          <!-- Current price line at 64.1K within 47-67 range -> position = (67-64.1)/(67-47)=14.5% -->
+          <div class="bz-price-line" style="top:14.5%;">
+            <div class="bz-price-tag" data-en="Current: $64.1K" data-ja="現在：$64.1K">Current: $64.1K</div>
+          </div>
+
+          <div class="bz-caution-overlay">
+            <div class="bz-caution-badge" data-en="Caution Mode" data-ja="慎重モード">Caution Mode</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-comment" style="margin-top:10px;" data-en="Structural Veto is active, so all zones are overlaid with a semi-transparent caution layer. Zone3 is explicitly reserved for full-scale entry only after Confirmed Bottom is established." data-ja="Structural Veto発動中は全Zoneに半透明グレーをオーバーレイ。Zone3はVeto解除後の本格エントリー水準である旨を明記。">Structural Veto is active, so all zones are overlaid with a semi-transparent caution layer. Zone3 is explicitly reserved for full-scale entry only after Confirmed Bottom is established.</div>
+    </div>
+  </section>
+
+  <!-- 18. EVENT_RISKS -->
+  <section id="sec-18">
+    <div class="section-title"><span class="num">18</span><span data-en="Event Risks" data-ja="イベントリスク">Event Risks</span></div>
+    <div class="card">
+      <div class="grid" style="grid-template-columns:1fr; gap:12px;">
+        <div class="bd-item"><span class="bd-check no">1.</span><span data-en="Macro: Additional downside pressure if DXY continues rising and US10Y continues rising (Quadrant A deepening risk)" data-ja="Macro: DXY続伸・US10Y上昇継続時の追加下押し(象限A深化リスク)">Macro: Additional downside pressure if DXY continues rising and US10Y continues rising (Quadrant A deepening risk)</span></div>
+        <div class="bd-item"><span class="bd-check no">2.</span><span data-en="Monetary Policy: FOMC-related events concerning the Fed Funds Rate (3.50-3.75%) (specific dates N/A in input data)" data-ja="金融政策: Fed Funds Rate(3.50-3.75%)を巡るFOMC関連イベント(具体日程はINPUT DATA上N/A)">Monetary Policy: FOMC-related events concerning the Fed Funds Rate (3.50-3.75%) (specific dates N/A in input data)</span></div>
+        <div class="bd-item"><span class="bd-check no">3.</span><span data-en="ETF Flow: Focus on whether T-1/T-2 outflow deepening continues, or shifts to Institutional Exit regime (NET ≤ -$300M)" data-ja="ETF Flow: T-1/T-2の流出深化トレンド継続か、Institutional Exit regime(NET≤-$300M)へ移行するかが焦点">ETF Flow: Focus on whether T-1/T-2 outflow deepening continues, or shifts to Institutional Exit regime (NET ≤ -$300M)</span></div>
+        <div class="bd-item"><span class="bd-check no">4.</span><span data-en="Liquidation Risk: Long cluster $63.7K (-0.62% vs current) and Short cluster $64.7K (+0.94%) both near current price, cascade liquidation risk" data-ja="清算リスク: Long清算帯$63.7K(現在価格比-0.62%)・Short清算帯$64.7K(+0.94%)双方近接、連鎖清算リスク">Liquidation Risk: Long cluster $63.7K (-0.62% vs current) and Short cluster $64.7K (+0.94%) both near current price, cascade liquidation risk</span></div>
+        <div class="bd-item"><span class="bd-check no">5.</span><span data-en="Equity Markets: Continued risk-off in SPX (-2.12%) / NASDAQ (-4.66%) spilling into BTC via correlation" data-ja="株式市場: SPX(-2.12%)/NASDAQ(-4.66%)のリスクオフ継続がBTC相関を通じ波及するリスク">Equity Markets: Continued risk-off in SPX (-2.12%) / NASDAQ (-4.66%) spilling into BTC via correlation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19. COUNTER_EVIDENCE -->
+  <section id="sec-19">
+    <div class="section-title"><span class="num">19</span><span data-en="Counter Evidence" data-ja="反証分析">Counter Evidence</span></div>
+    <div class="card">
+      <div class="card-comment" style="margin-bottom:14px;" data-en="Since the conclusion leans Bearish / Risk Reduction, Bullish counter-arguments are presented below." data-ja="（結論はBearish/Risk Reduction傾向のためBullish反論を提示）">Since the conclusion leans Bearish / Risk Reduction, Bullish counter-arguments are presented below.</div>
+      <div class="grid" style="grid-template-columns:1fr; gap:12px;">
+        <div class="bd-item"><span class="bd-check yes">1.</span><span data-en="LTH Net Position Change (30D) is +11,903.49 BTC, continued net accumulation — no change in long-term holder posture." data-ja="LTH Net Position Change(30D)は+11,903.49BTCで純増継続、長期保有者の蓄積姿勢に変化なし。">LTH Net Position Change (30D) is +11,903.49 BTC, continued net accumulation — no change in long-term holder posture.</span></div>
+        <div class="bd-item"><span class="bd-check yes">2.</span><span data-en="Price trades above 50D SMA ($63.17K) and 200W SMA ($63.32K) — key medium-to-long-term technical supports remain intact." data-ja="価格は50D SMA($63.17K)および200W SMA($63.32K)を上回って推移、中長期の主要テクニカルサポートは未破壊。">Price trades above 50D SMA ($63.17K) and 200W SMA ($63.32K) — key medium-to-long-term technical supports remain intact.</span></div>
+        <div class="bd-item"><span class="bd-check yes">3.</span><span data-en="Despite ETF outflow acceleration, price shows High Absorption behavior (T-1→T +0.02%); Early Bottom Detection has also progressed to 5/8 (Moderate)." data-ja="ETF流出加速にも関わらず価格はHigh Absorption的挙動(T-1→T+0.02%)を示し、Early Bottom Detectionも5/8(Moderate)まで進行。">Despite ETF outflow acceleration, price shows High Absorption behavior (T-1→T +0.02%); Early Bottom Detection has also progressed to 5/8 (Moderate).</span></div>
+        <div class="bd-item"><span class="bd-check yes">4.</span><span data-en="Fear & Greed 26 (Fear zone) and Miner Position Index -0.542 (negative, no large-scale exchange transfers) suggest already-cautious positioning on both sentiment and miner-behavior fronts." data-ja="Fear&Greed26(Fear圏)およびMiner Position Index-0.542(マイナス、取引所への大規模移動なし)はセンチメント・マイナー行動両面で既に警戒的ポジションが取られていることを示唆。">Fear & Greed 26 (Fear zone) and Miner Position Index -0.542 (negative, no large-scale exchange transfers) suggest already-cautious positioning on both sentiment and miner-behavior fronts.</span></div>
+      </div>
+      <div class="card-comment" style="margin-top:14px; font-weight:700;" data-en="Final Judgment Basis: Applying the Priority Hierarchy (Liquidity → ETF Flow → Spot Demand → Leverage → Macro → Sentiment), the higher-priority Liquidity (Weak), ETF Flow (Broad Institutional Retreat), and Spot Demand (Weak) are all soft, so despite the Bullish counter-evidence above, the Risk Reduction judgment is maintained." data-ja="Final Judgment Basis: Priority Hierarchy(Liquidity→ETF Flow→Spot Demand→Leverage→Macro→Sentiment)適用の結果、上位のLiquidity(Weak)・ETF Flow(Broad Institutional Retreat)・Spot Demand(Weak)が軒並み軟調であるため、上記Bullish反証を踏まえてもRisk Reduction判定を維持。">Final Judgment Basis: Applying the Priority Hierarchy (Liquidity → ETF Flow → Spot Demand → Leverage → Macro → Sentiment), the higher-priority Liquidity (Weak), ETF Flow (Broad Institutional Retreat), and Spot Demand (Weak) are all soft, so despite the Bullish counter-evidence above, the Risk Reduction judgment is maintained.</div>
+    </div>
+  </section>
+
+  <!-- 20. KEY_METRICS -->
+  <section id="sec-20">
+    <div class="section-title"><span class="num">20</span><span data-en="Key Metrics" data-ja="主要指標">Key Metrics</span></div>
+    <div class="grid grid-4">
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Funding Rate" data-ja="Funding Rate">Funding Rate</div>
+        <div class="metric-val">0.0045%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Open Interest (Chg)" data-ja="Open Interest（変化）">Open Interest (Chg)</div>
+        <div class="metric-val" style="color:var(--terracotta);">+2.61%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="ETF NET (T-1)" data-ja="ETF NET（T-1）">ETF NET (T-1)</div>
+        <div class="metric-val" style="color:var(--terracotta);">-$240.1M</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Stablecoin Supply (T-30)" data-ja="Stablecoin Supply（T-30）">Stablecoin Supply (T-30)</div>
+        <div class="metric-val" style="color:var(--terracotta);">-$3.236B</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">MVRV</div>
+        <div class="metric-val">1.23</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">NUPL</div>
+        <div class="metric-val">0.19</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Coinbase Premium" data-ja="Coinbase Premium">Coinbase Premium</div>
+        <div class="metric-val" style="color:var(--terracotta);">-0.1001</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Exchange Reserve (T-7)" data-ja="Exchange Reserve（T-7）">Exchange Reserve (T-7)</div>
+        <div class="metric-val" style="color:var(--green);">+0.02%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label">Puell Multiple</div>
+        <div class="metric-val">0.79</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Fear & Greed Index" data-ja="Fear & Greed Index">Fear & Greed Index</div>
+        <div class="metric-val" style="color:var(--terracotta);">26</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="CME Basis" data-ja="CME Basis">CME Basis</div>
+        <div class="metric-val" style="color:var(--terracotta);">1.482%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="LTH Net Position (30D)" data-ja="LTH Net Position（30D）">LTH Net Position (30D)</div>
+        <div class="metric-val" style="color:var(--green);">+11,903 BTC</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Miner Position Index" data-ja="Miner Position Index">Miner Position Index</div>
+        <div class="metric-val">-0.542</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="STH RP Gap" data-ja="STH RP乖離">STH RP Gap</div>
+        <div class="metric-val" style="color:var(--terracotta);">-5.71%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Long Liquidation Share (24H)" data-ja="Long Liquidation比率（24H）">Long Liquidation Share (24H)</div>
+        <div class="metric-val" style="color:var(--terracotta);">79.2%</div>
+      </div>
+      <div class="card metric-card">
+        <div class="metric-label" data-en="Spot CVD (10D)" data-ja="Spot CVD（10D）">Spot CVD (10D)</div>
+        <div class="metric-val" style="color:var(--terracotta);">-0.06B</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21. RESEARCH_SOURCES -->
+  <section id="sec-21">
+    <div class="section-title"><span class="num">21</span><span data-en="Research Sources" data-ja="リサーチソース">Research Sources</span></div>
+    <div class="card">
+      <div class="sources-footer">
+        <span class="source-chip">TradingView</span>
+        <span class="source-chip">Farside</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div data-en="BTC Structural Analysis Dashboard — Created by MASKED_N" data-ja="BTC構造分析ダッシュボード — Created by MASKED_N">BTC Structural Analysis Dashboard — Created by MASKED_N</div>
+    <div style="margin-top:6px;" data-en="Data visualization only. Not financial advice." data-ja="本資料はデータの可視化のみを目的とし、投資助言ではありません。">Data visualization only. Not financial advice.</div>
+  </footer>
+
+</div>
+
+<script>
+function setLang(lang){
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = lang === 'ja' ? el.dataset.ja : el.dataset.en;
+  });
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+  localStorage.setItem('btc-dash-lang', lang);
+}
+
+(function initLang(){
+  const saved = localStorage.getItem('btc-dash-lang');
+  if(saved === 'ja'){ setLang('ja'); }
+})();
+
+function toggleText(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+function showTab(which){
+  document.getElementById('tab-1d').classList.toggle('active', which==='1d');
+  document.getElementById('tab-7d').classList.toggle('active', which==='7d');
+  document.getElementById('tab-1d-btn').classList.toggle('active', which==='1d');
+  document.getElementById('tab-7d-btn').classList.toggle('active', which==='7d');
+}
+</script>
+
+</body>
+</html>
